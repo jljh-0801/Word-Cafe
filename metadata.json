@@ -1,0 +1,6 @@
+{
+  "name": "WORD CAFÉ",
+  "description": "Brew Your Words, Build Your Vocabulary. A cozy café simulation game for Malaysian pre-university and MUET students to master B2–C1 English vocabulary.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

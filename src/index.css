@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Fraunces", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #faf7f2;
+    color: #3d2c20;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes steam-rise {
+  0% {
+    transform: translateY(6px) scaleX(0.95);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(-18px) scaleX(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes flame-flicker {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scaleY(1.18) scaleX(0.93);
+    opacity: 1;
+  }
+}
+
+@keyframes sizzle-pop {
+  0% {
+    transform: translateY(2px) scale(0.5);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-10px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes pour-flow {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dish-pop {
+  0% {
+    transform: scale(0.86) translateY(8px);
+    opacity: 0.4;
+  }
+  65% {
+    transform: scale(1.05) translateY(-2px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translateY(0px);
+    opacity: 1;
+  }
+}
+
+@keyframes customer-enter {
+  0% {
+    transform: translateX(-28px) scale(0.96);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0px) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes toast-rise {
+  0% {
+    transform: translateY(10px) scale(0.9);
+    opacity: 0;
+  }
+  20% {
+    transform: translateY(0px) scale(1.04);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-14px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-24px) scale(0.98);
+    opacity: 0;
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 3.8s ease-in-out infinite;
+}
+
+.animate-steam-1 {
+  animation: steam-rise 1.9s ease-out infinite;
+}
+
+.animate-steam-2 {
+  animation: steam-rise 2.2s ease-out 0.65s infinite;
+}
+
+.animate-flame {
+  transform-origin: center bottom;
+  animation: flame-flicker 0.35s ease-in-out infinite;
+}
+
+.animate-sizzle {
+  animation: sizzle-pop 0.7s ease-out infinite;
+}
+
+.animate-pour {
+  stroke-dasharray: 6 4;
+  animation: pour-flow 0.45s linear infinite;
+}
+
+.animate-dish-pop {
+  animation: dish-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-customer-enter {
+  animation: customer-enter 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-toast-rise {
+  animation: toast-rise 1.6s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-float,
+  .animate-steam-1,
+  .animate-steam-2,
+  .animate-flame,
+  .animate-sizzle,
+  .animate-pour,
+  .animate-dish-pop,
+  .animate-customer-enter,
+  .animate-toast-rise,
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
